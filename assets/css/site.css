@@ -2118,10 +2118,14 @@ a:focus-visible {
 /* 教學案例共用專案媒體檢視器；主圖與縮圖都保留完整比例，避免教材畫面被裁切。 */
 .teaching-media-hero {
   min-height: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;
   border: 1px solid var(--line);
   border-radius: 14px 14px 0 0;
   padding: clamp(12px, 2vw, 22px);
+}
+
+.teaching-media-hero .dialog-media-stage {
+  height: clamp(200px, 48vw, 420px);
 }
 
 .teaching-media-hero .teaching-slide {
