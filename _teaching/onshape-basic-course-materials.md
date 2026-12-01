@@ -2,7 +2,7 @@
 layout: none
 title: Onshape 基礎建模
 published: true
-teaching_order: 1
+teaching_order: 2
 teaching_key: onshape-basic-course-materials
 type: COURSE MATERIALS
 category: CAD
