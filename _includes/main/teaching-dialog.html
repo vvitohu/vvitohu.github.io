@@ -40,12 +40,15 @@
               <h3>Selected Teaching Content</h3>
               <p data-teaching-slide-status aria-live="polite"></p>
             </div>
-            <figure class="teaching-slide-stage">
-              <button class="teaching-slide-control teaching-slide-previous" type="button" data-teaching-slide-previous aria-label="上一張教學內容">←</button>
-              <div class="teaching-slide" data-teaching-slide></div>
-              <button class="teaching-slide-control teaching-slide-next" type="button" data-teaching-slide-next aria-label="下一張教學內容">→</button>
+            <figure class="dialog-hero teaching-media-hero">
+              <div class="dialog-media-stage">
+                <button class="dialog-media-button" type="button" data-dialog-previous data-teaching-slide-previous aria-label="上一張教學內容">←</button>
+                <div class="dialog-media teaching-slide" data-teaching-slide></div>
+                <button class="dialog-media-button" type="button" data-dialog-next data-teaching-slide-next aria-label="下一張教學內容">→</button>
+              </div>
+              <div class="dialog-indicators" data-teaching-indicators aria-label="教學內容圖片指示器"></div>
             </figure>
-            <div class="teaching-slide-thumbnails" data-teaching-thumbnails aria-label="精選教學內容縮圖"></div>
+            <div class="dialog-gallery teaching-slide-thumbnails" data-teaching-thumbnails aria-label="精選教學內容縮圖"></div>
           </section>
 
           <section class="teaching-case-section" data-teaching-outcomes-section>

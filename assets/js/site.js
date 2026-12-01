@@ -27,6 +27,7 @@
   const teachingDataElement = document.querySelector("[data-teaching-data]");
   const teachingSlide = teachingDialog?.querySelector("[data-teaching-slide]");
   const teachingThumbnails = teachingDialog?.querySelector("[data-teaching-thumbnails]");
+  const teachingIndicators = teachingDialog?.querySelector("[data-teaching-indicators]");
   const previousTeachingSlideButton = teachingDialog?.querySelector("[data-teaching-slide-previous]");
   const nextTeachingSlideButton = teachingDialog?.querySelector("[data-teaching-slide-next]");
   let lastProjectTrigger = null;
@@ -574,11 +575,16 @@
     teachingSlide.replaceChildren(image);
 
     let activeThumbnail = null;
-    teachingThumbnails.querySelectorAll(".teaching-thumbnail").forEach((button) => {
+    teachingThumbnails.querySelectorAll(".gallery-button").forEach((button) => {
       const isActive = Number(button.dataset.teachingSlideIndex) === selectedIndex;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-pressed", String(isActive));
       if (isActive) activeThumbnail = button;
+    });
+    teachingIndicators.querySelectorAll(".indicator-button").forEach((button) => {
+      const isActive = Number(button.dataset.teachingSlideIndex) === selectedIndex;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
     });
 
     teachingDialog.querySelector("[data-teaching-slide-status]").textContent = `${selectedIndex + 1} / ${content.length}`;
@@ -670,11 +676,12 @@
     previousTeachingSlideButton.hidden = !hasMultipleSlides;
     nextTeachingSlideButton.hidden = !hasMultipleSlides;
     teachingThumbnails.hidden = !hasMultipleSlides;
+    teachingIndicators.hidden = !hasMultipleSlides;
     teachingThumbnails.replaceChildren(...selectedContent.map((item, index) => {
       const button = document.createElement("button");
       const image = document.createElement("img");
       button.type = "button";
-      button.className = `teaching-thumbnail${index === 0 ? " is-active" : ""}`;
+      button.className = `gallery-button${index === 0 ? " is-active" : ""}`;
       button.dataset.teachingSlideIndex = String(index);
       button.setAttribute("aria-label", `顯示教學內容：${item.alt}`);
       button.setAttribute("aria-pressed", String(index === 0));
@@ -683,6 +690,16 @@
       image.loading = "lazy";
       image.decoding = "async";
       button.append(image);
+      button.addEventListener("click", () => setTeachingSlide(index));
+      return button;
+    }));
+    teachingIndicators.replaceChildren(...selectedContent.map((item, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `indicator-button${index === 0 ? " is-active" : ""}`;
+      button.dataset.teachingSlideIndex = String(index);
+      button.setAttribute("aria-label", `顯示第 ${index + 1} 張教學內容：${item.alt}`);
+      button.setAttribute("aria-pressed", String(index === 0));
       button.addEventListener("click", () => setTeachingSlide(index));
       return button;
     }));

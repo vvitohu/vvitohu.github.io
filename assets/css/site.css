@@ -1241,8 +1241,9 @@ a:focus-visible {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  object-fit: contain;
+  background: #06090e;
+  transition: opacity 0.3s ease;
 }
 
 .teaching-card-body {
@@ -1328,7 +1329,7 @@ a:focus-visible {
 
   .teaching-card:hover .teaching-card-media img,
   .teaching-card:focus-visible .teaching-card-media img {
-    transform: scale(1.035);
+    opacity: 0.9;
   }
 
   .teaching-card:hover .teaching-card-action,
@@ -2112,6 +2113,31 @@ a:focus-visible {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+/* 教學案例共用專案媒體檢視器；主圖與縮圖都保留完整比例，避免教材畫面被裁切。 */
+.teaching-media-hero {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+  padding: clamp(12px, 2vw, 22px);
+}
+
+.teaching-media-hero .teaching-slide {
+  aspect-ratio: auto;
+}
+
+.teaching-slide-thumbnails {
+  margin-top: 0;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+}
+
+.teaching-slide-thumbnails .gallery-button img {
+  object-fit: contain;
+  background: #020408;
 }
 
 .dialog-columns {
