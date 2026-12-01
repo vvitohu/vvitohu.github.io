@@ -2128,6 +2128,14 @@ a:focus-visible {
   aspect-ratio: auto;
 }
 
+.teaching-media-hero .dialog-media > img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
 .teaching-slide-thumbnails {
   margin-top: 0;
   border: 1px solid var(--line);
